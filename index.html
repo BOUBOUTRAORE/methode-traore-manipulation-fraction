@@ -153,6 +153,12 @@
       filter: drop-shadow(0 6px 14px rgba(27,46,68,0.18));
     }
 
+    /* Mode Prof / TNI : masque la gamification pour une projection épurée */
+    body.prof-mode #xpBadgeContainer,
+    body.prof-mode #badgesRow {
+      display: none !important;
+    }
+
     /* Fractions empilées */
     .frac {
       display: inline-flex;
@@ -255,7 +261,7 @@
           </button>
 
           <!-- Jauge d'XP -->
-          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+          <div id="xpBadgeContainer" class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
             <span class="text-[11px] font-bold text-traore-navy"><span data-i18n="lvl">Niv.</span> <span id="levelNum">1</span></span>
             <div class="w-12 h-2 bg-slate-200 rounded-full overflow-hidden">
               <div id="xpBar" class="h-full bg-traore-green transition-all duration-300" style="width:0%"></div>
@@ -265,11 +271,13 @@
             <span class="text-[11px] font-bold text-traore-orange">🔥 <span id="streakValue">0</span></span>
           </div>
 
-          <!-- Langues FR / EN / ES / Afrique de l'Ouest / International -->
+          <!-- Langues FR / EN / ES / Afrique de l'Ouest / Turc / Grec / International -->
           <select id="langSelect" aria-label="Langue" class="px-2 py-1 rounded-xl bg-slate-100 border border-slate-200 text-traore-navy font-bold text-[11px] focus:outline-none focus:border-traore-blue cursor-pointer">
             <option value="fr">🇫🇷 FR</option>
             <option value="en">🇬🇧 EN</option>
             <option value="es">🇪🇸 ES</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="el">🇬🇷 Ελληνικά</option>
             <option value="bm">🇲🇱 Bambara</option>
             <option value="ff">🌍 Peuhl</option>
             <option value="snk">🌍 Soninké</option>
@@ -278,24 +286,9 @@
             <option value="ja">🇯🇵 日本語</option>
           </select>
 
-          <!-- Guidage vocal optionnel -->
-          <select id="voiceSelect" aria-label="Voix" class="px-2 py-1 rounded-xl bg-slate-100 border border-slate-200 text-traore-navy font-bold text-[11px] focus:outline-none focus:border-traore-blue cursor-pointer" title="Guidage vocal">
-            <option value="off">🔇 Voix off</option>
-            <option value="femme">👩 Femme</option>
-            <option value="homme">👨 Homme</option>
-            <option value="robot">🤖 Robot</option>
-          </select>
-
-          <!-- Décors du plateau -->
-          <div class="inline-flex bg-slate-100 rounded-xl p-0.5 border border-slate-200" role="group" aria-label="Décor">
-            <button type="button" data-theme="bois" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition" title="Bois">🪵</button>
-            <button type="button" data-theme="ardoise" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition" title="Ardoise">Slate</button>
-            <button type="button" data-theme="epure" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition" title="Épuré">◻</button>
-          </div>
-
-          <!-- Tableau de bord -->
-          <button id="btnOpenDashboard" type="button" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-traore-navy font-semibold text-[11px] transition active:scale-95">
-            📊 <span data-i18n="dashboard">Bilan</span>
+          <!-- Mode Prof / TNI -->
+          <button id="btnProfMode" type="button" class="px-2 py-1 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-traore-navy font-bold text-[11px] transition active:scale-95" title="Mode Prof / TNI (projection épurée)">
+            👨‍🏫 TNI
           </button>
 
           <!-- Certificat -->
@@ -459,6 +452,9 @@
             <button id="btnClearCellsMain" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold text-xs shadow-sm transition active:scale-95">
               ↻ <span data-i18n="clearCells">Vider les cases</span>
             </button>
+            <button id="btnToggleT" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border-2 border-traore-blue/40 text-traore-navy font-bold text-xs shadow-sm transition active:scale-95" title="Option facultative : le T coloré reste l'identité par défaut">
+              T <span id="toggleTLabel" data-i18n="hideT">Masquer le T</span>
+            </button>
             <button id="btnPrintGridBlank" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-300 text-traore-navy font-bold text-xs shadow-sm transition active:scale-95">
               🖨️ <span data-i18n="printBlank">Grille vierge</span>
             </button>
@@ -468,10 +464,7 @@
           </div>
 
           <!-- Légende badges -->
-          <div class="no-print mt-3 flex flex-wrap items-center justify-center gap-2 bg-white px-4 py-1.5 rounded-full border border-slate-200 shadow-sm text-xs font-bold">
-            <span id="badgeBronze" title="Bronze" class="opacity-35 grayscale">🥉</span>
-            <span id="badgeSilver" title="Argent" class="opacity-35 grayscale">🥈</span>
-            <span id="badgeGold" title="Or" class="opacity-35 grayscale">🥇</span>
+          <div id="badgesRow" class="no-print mt-3 flex flex-wrap items-center justify-center gap-2 bg-white px-4 py-1.5 rounded-full border border-slate-200 shadow-sm text-xs font-bold">
             <span class="text-slate-300">|</span>
             <span id="masterAdd" class="w-5 h-5 rounded-full border border-slate-300 text-slate-400 flex items-center justify-center">+</span>
             <span id="masterSub" class="w-5 h-5 rounded-full border border-slate-300 text-slate-400 flex items-center justify-center">−</span>
@@ -546,6 +539,10 @@
                 <label class="inline-flex items-center gap-2 text-xs font-bold text-traore-navy cursor-pointer select-none">
                   <input id="toggleLiteral" type="checkbox" class="rounded accent-traore-purple w-4 h-4" />
                   <span data-i18n="literalLabel">Formule littérale (Cycle 4 / Experts)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-traore-purple cursor-pointer select-none">
+                  <input id="toggleGreekLetters" type="checkbox" class="rounded accent-traore-purple w-3.5 h-3.5" />
+                  <span>α, β, γ, δ</span>
                 </label>
               </div>
               <div id="literalFormulaBox" class="hidden rounded-2xl bg-purple-50 border-2 border-purple-200 px-4 py-2.5 text-center font-display font-bold text-base sm:text-lg text-traore-purple"></div>
@@ -672,6 +669,8 @@
         <h3 class="font-display font-bold text-xl text-traore-navy" data-i18n="dashboardTitle">Tableau de bord</h3>
         <button type="button" id="closeDashboardModal" class="text-slate-400 hover:text-traore-navy font-bold text-lg">✕</button>
       </div>
+      <!-- Feedback / Feedforward socio-émotionnel & Growth Mindset -->
+      <div id="growthFeedbackBox" class="rounded-2xl p-3.5 bg-gradient-to-r from-amber-50 via-white to-sky-50 border-2 border-traore-blue/30 text-xs sm:text-sm text-traore-navy space-y-1"></div>
       <div id="dashboardStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
         <div class="text-xs font-extrabold uppercase text-slate-500 mb-2" data-i18n="historyTitle">Mon cahier du jour (10 derniers)</div>
@@ -761,6 +760,120 @@
           pgcdBtn: 'Voir le PGCD visuel',
           pgcdTitle: 'Simplification visuelle par le PGCD',
           pgcdPacks: 'paquets égaux de',
+          hideT: 'Masquer le T',
+          showT: 'Afficher le T',
+        },
+        tr: {
+          appSubtitle: 'KESİRLERİ MANİPÜLE ET VE ANLA',
+          lvl: 'Sev.',
+          dashboard: 'Rapor',
+          certificate: 'Sertifika',
+          modeDemo: 'Keşfet',
+          modeTrain: 'Alıştırma (3 adım)',
+          viewNum: 'Rakamlar',
+          viewDU: 'Onluk/Birlik',
+          viewMarbles: 'Bilyeler',
+          defineFracs: 'Kesirler:',
+          invert: 'Ters çevir',
+          random: 'Rastgele',
+          zeroGuard: '⚠️ Payda 0 olamaz: sıfıra bölme yapılamaz!',
+          keypad: 'Dokunmatik tuşlar',
+          opAddShort: '1. TOPLAMA',
+          opSubShort: '2. ÇIKARMA',
+          opMulShort: '3. ÇARPMA',
+          opDivShort: '4. BÖLME',
+          opInvShort: '5. TERSLERİ',
+          demoStepLabel: 'Adım adım demo:',
+          nextStep: 'Sonraki adım',
+          showAll: 'Hepsini gör',
+          promptTitle: 'Yapılacak işlem',
+          dailyChallenge: 'Günün sorusu',
+          literalLabel: 'Cebirsel formül (Uzman)',
+          step1Title: '1. Adım: A, B, C, D yerleştir',
+          valStep1: 'Kesirleri kontrol et',
+          step2Title: '2. Adım: 4 çarpım',
+          valStep2: 'Tabloyu kontrol et',
+          step3Title: '3. Adım: T imlecini oku',
+          hint: 'İpucu',
+          valStep3: 'Kontrol et (+50 XP)',
+          nextChallenge: 'Yeni',
+          barTitle: '📊 Sonuç çubuk diyagramı',
+          profileTitle: 'Öğrenci Profilleri',
+          newProfile: 'Yeni profil oluştur:',
+          dashboardTitle: 'İlerleme Raporu',
+          historyTitle: 'Son çözülenler (son 10)',
+          printCert: 'Yazdır / PDF İndir',
+          clearCells: 'Kutuları temizle',
+          clearCellsToast: 'Orta kutular temizlendi (A, B, C, D korundu).',
+          printBlank: 'Boş tablo',
+          printSolved: 'Çözümlü tablo',
+          voiceOn: 'Sesli rehber etkinleştirildi.',
+          voiceStep2: 'Harika! Şimdi dört çarpımı tamamla.',
+          voiceStep3: 'Çok iyi! Şimdi T imlecini oku.',
+          voiceSuccess: 'Tebrikler! Doğru çözdün!',
+          voiceDaily: 'Günün sorusu yüklendi.',
+          equivBonus: 'Harika fikir! Denk kesir kabul edildi (+20 XP).',
+          pgcdBtn: 'EBOB görselini göster',
+          pgcdTitle: 'EBOB ile görsel sadeleştirme',
+          pgcdPacks: 'eşit grup:',
+          hideT: 'T gizle',
+          showT: 'T göster',
+        },
+        el: {
+          appSubtitle: 'ΧΕΙΡΙΣΜΟΣ ΚΑΙ ΚΑΤΑΝΟΗΣΗ ΚΛΑΣΜΑΤΩΝ',
+          lvl: 'Επ.',
+          dashboard: 'Πίνακας',
+          certificate: 'Πιστοποιητικό',
+          modeDemo: 'Ανακάλυψη',
+          modeTrain: 'Εξάσκηση (3 βήματα)',
+          viewNum: 'Αριθμοί',
+          viewDU: 'Δεκάδες/Μονάδες',
+          viewMarbles: 'Βόλοι',
+          defineFracs: 'Κλάσματα:',
+          invert: 'Αντιστροφή',
+          random: 'Τυχαίο',
+          zeroGuard: '⚠️ Ο παρονομαστής δεν μπορεί να είναι 0!',
+          keypad: 'Πληκτρολόγιο',
+          opAddShort: '1. ΠΡΟΣΘΕΣΗ',
+          opSubShort: '2. ΑΦΑΙΡΕΣΗ',
+          opMulShort: '3. ΠΟΛΛ/ΣΜΟΣ',
+          opDivShort: '4. ΔΙΑΙΡΕΣΗ',
+          opInvShort: '5. ΑΝΤΙΣΤΡΟΦΑ',
+          demoStepLabel: 'Βήμα προς βήμα:',
+          nextStep: 'Επόμενο βήμα',
+          showAll: 'Εμφάνιση όλων',
+          promptTitle: 'Πράξη προς εκτέλεση',
+          dailyChallenge: 'Πρόκληση ημέρας',
+          literalLabel: 'Αλγεβρικός τύπος',
+          step1Title: 'Βήμα 1: Τοποθέτησε A, B, C, D',
+          valStep1: 'Έλεγχος κλασμάτων',
+          step2Title: 'Βήμα 2: 4 γινόμενα',
+          valStep2: 'Έλεγχος πλέγματος',
+          step3Title: 'Βήμα 3: Διάβασε το T',
+          hint: 'Υπόδειξη',
+          valStep3: 'Έλεγχος (+50 XP)',
+          nextChallenge: 'Νέο',
+          barTitle: '📊 Ραβδόγραμμα αποτελέσματος',
+          profileTitle: 'Προφίλ Μαθητών',
+          newProfile: 'Νέο προφίλ:',
+          dashboardTitle: 'Πίνακας Προόδου',
+          historyTitle: 'Πρόσφατες πράξεις (10)',
+          printCert: 'Εκτύπωση / PDF',
+          clearCells: 'Καθαρισμός',
+          clearCellsToast: 'Τα κεντρικά κελιά καθαρίστηκαν.',
+          printBlank: 'Κενό πλέγμα',
+          printSolved: 'Λυμένο πλέγμα',
+          voiceOn: 'Η φωνητική καθοδήγηση ενεργοποιήθηκε.',
+          voiceStep2: 'Μπράβο! Συμπλήρωσε τα τέσσερα γινόμενα.',
+          voiceStep3: 'Πολύ καλά! Διάβασε τον δείκτη T.',
+          voiceSuccess: 'Συγχαρητήρια! Σωστή απάντηση!',
+          voiceDaily: 'Η πρόκληση της ημέρας φορτώθηκε.',
+          equivBonus: 'Έξυπνη κίνηση! Ισοδύναμο κλάσμα (+20 XP).',
+          pgcdBtn: 'Εμφάνιση ΜΚΔ',
+          pgcdTitle: 'Οπτική απλοποίηση με ΜΚΔ',
+          pgcdPacks: 'ίσες ομάδες των',
+          hideT: 'Απόκρυψη T',
+          showT: 'Εμφάνιση T',
         },
         en: {
           appSubtitle: 'MANIPULATE AND UNDERSTAND FRACTIONS',
@@ -1015,6 +1128,10 @@
         soundOn: true,
         voiceMode: 'off',
         showLiteral: false,
+        greekLetters: false,
+        showCursorT: true,
+        profMode: false,
+        zeroTested: false,
         profiles: [createDefaultProfile('Élève', '🦉')],
         activeProfileId: null,
         selectedNewAvatar: '🦉',
@@ -1109,6 +1226,8 @@
           const utter = new SpeechSynthesisUtterance(text);
           const targetLang = state.lang === 'en' ? 'en-US'
             : state.lang === 'es' ? 'es-ES'
+            : state.lang === 'tr' ? 'tr-TR'
+            : state.lang === 'el' ? 'el-GR'
             : state.lang === 'ar' ? 'ar-SA'
             : state.lang === 'zh' ? 'zh-CN'
             : state.lang === 'ja' ? 'ja-JP'
@@ -1200,6 +1319,78 @@
         return { num: p.ad + p.bc, den: p.ac };
       }
 
+      // ---------- DÉCOMPOSITION EN FACTEURS PREMIERS (CYCLE 4) ----------
+      function primeFactors(n) {
+        const res = [];
+        let x = Math.abs(n);
+        if (x < 2) return [x];
+        let d = 2;
+        while (d * d <= x) {
+          while (x % d === 0) {
+            res.push(d);
+            x /= d;
+          }
+          d++;
+        }
+        if (x > 1) res.push(x);
+        return res;
+      }
+
+      function buildPrimeFactorizationHTML(num, den) {
+        if (num === 0 || Math.abs(num) === 1 || Math.abs(den) === 1) return '';
+        const fN = primeFactors(num);
+        const fD = primeFactors(den);
+        const poolD = fD.slice();
+        const palette = [
+          'bg-sky-200/80 border-sky-500 text-sky-900',
+          'bg-rose-200/80 border-rose-500 text-rose-900',
+          'bg-amber-200/80 border-amber-500 text-amber-900',
+          'bg-purple-200/80 border-purple-500 text-purple-900',
+        ];
+        const colorMapN = fN.map(() => null);
+        const colorMapD = fD.map(() => null);
+        const commonFactors = [];
+        let cIdx = 0;
+
+        for (let i = 0; i < fN.length; i++) {
+          const idx = poolD.indexOf(fN[i]);
+          if (idx !== -1) {
+            const cls = palette[cIdx % palette.length];
+            colorMapN[i] = cls;
+            const realDIdx = fD.findIndex((val, j) => val === fN[i] && colorMapD[j] === null);
+            if (realDIdx !== -1) colorMapD[realDIdx] = cls;
+            commonFactors.push({ val: fN[i], cls });
+            poolD[idx] = -1;
+            cIdx++;
+          }
+        }
+        if (commonFactors.length === 0) return '';
+
+        const renderList = (arr, cmap) => arr.map((v, i) => cmap[i]
+          ? `<span class="px-1.5 py-0.5 rounded-md border ${cmap[i]} font-extrabold">${v}</span>`
+          : `<span class="font-bold text-slate-700">${v}</span>`).join(' <span class="text-slate-400">×</span> ');
+
+        const onesHTML = commonFactors.map((cf) => `<span class="inline-flex flex-col items-center leading-none text-[11px] font-bold"><span class="px-1 rounded border ${cf.cls}">${cf.val}/${cf.val}</span><span class="text-[9px] text-emerald-700 mt-0.5">= 1</span></span>`).join(' <span class="text-slate-400">×</span> ');
+        const pgcdVal = commonFactors.reduce((a, b) => a * b.val, 1);
+        const pgcdFactorsHTML = commonFactors.map((cf) => `<span class="px-1.5 py-0.5 rounded-md border ${cf.cls} font-extrabold">${cf.val}</span>`).join(' <span class="text-slate-400">×</span> ');
+
+        return `
+          <div class="mt-2 pt-2 border-t border-emerald-200/80 space-y-1.5">
+            <div class="text-[11px] font-bold text-traore-navy">✨ Facteurs premiers (halo translucide = <span class="text-emerald-700">a/a = 1</span>, sans barrer mécaniquement) :</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs bg-white/80 rounded-xl p-2 border border-emerald-200">
+              <div class="inline-flex flex-col items-center">
+                <div class="pb-1 border-b-2 border-traore-navy">${num < 0 ? '− ' : ''}${renderList(fN, colorMapN)}</div>
+                <div class="pt-1">${renderList(fD, colorMapD)}</div>
+              </div>
+              <span class="font-bold text-traore-navy">=</span>
+              <div class="inline-flex items-center gap-1 flex-wrap justify-center">${onesHTML} <span class="text-slate-400">×</span> <span class="font-bold text-emerald-800">${fracHTML(num / pgcdVal, den / pgcdVal)}</span></div>
+            </div>
+            <div class="text-center text-xs bg-emerald-50/90 rounded-lg px-2 py-1.5 border border-emerald-200/80 font-bold text-traore-navy">
+              PGCD(${Math.abs(num)}, ${Math.abs(den)}) = ${pgcdFactorsHTML} = <span class="text-emerald-800 text-sm">${pgcdVal}</span>
+            </div>
+          </div>`;
+      }
+
       // ---------- MODULE PGCD VISUEL (CYCLE 4) & AIDE CYCLE 3 (÷2, ÷3, ÷5) ----------
       function buildSimplifyGuideHTML(raw, simp, autoOpen = false) {
         if (simp.g <= 1) return '';
@@ -1229,6 +1420,7 @@
           <div class="pgcd-visual-panel ${showOpen ? '' : 'hidden'} mt-2 pt-2 border-t border-emerald-200 text-left space-y-1.5 text-xs">
             <div class="font-bold text-emerald-900">${t('pgcdTitle')} : ${fracHTML(raw.num, raw.den)} = ${fracHTML(`${raw.num} ÷ ${g}`, `${raw.den} ÷ ${g}`)} = ${fracHTML(simp.num, simp.den)}</div>
             ${packsBlock}
+            ${state.cycle === 4 ? buildPrimeFactorizationHTML(raw.num, raw.den) : ''}
           </div>`;
       }
 
@@ -1294,7 +1486,7 @@
       // ---------- VRAI CURSEUR EN LETTRE « T » MAJUSCULE TRANSLUCIDE ----------
       function renderGlassT() {
         const svg = document.getElementById('haloOverlay');
-        if ((!state.trainMode && state.demoStep < 3) || (state.trainMode && !state.step2Done)) {
+        if (!state.showCursorT || (!state.trainMode && state.demoStep < 3) || (state.trainMode && !state.step2Done)) {
           svg.innerHTML = '';
           return;
         }
@@ -1433,6 +1625,9 @@
 
         applyI18n();
         document.body.classList.toggle('dys-font', state.dysFont);
+        document.body.classList.toggle('prof-mode', state.profMode);
+        const toggleTLabel = document.getElementById('toggleTLabel');
+        if (toggleTLabel) toggleTLabel.textContent = state.showCursorT ? t('hideT') : t('showT');
         document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
         document.getElementById('currentAvatar').textContent = prof.avatar;
         document.getElementById('currentName').textContent = prof.name;
@@ -1441,9 +1636,12 @@
         document.getElementById('xpBar').style.width = `${prof.xp % 100}%`;
         document.getElementById('streakValue').textContent = prof.streak;
 
-        document.getElementById('badgeBronze').className = prof.solvedCount >= 1 ? '' : 'opacity-35 grayscale';
-        document.getElementById('badgeSilver').className = prof.solvedCount >= 3 ? '' : 'opacity-35 grayscale';
-        document.getElementById('badgeGold').className = prof.inverseSolved ? '' : 'opacity-35 grayscale';
+        const badgeBronzeEl = document.getElementById('badgeBronze');
+        const badgeSilverEl = document.getElementById('badgeSilver');
+        const badgeGoldEl = document.getElementById('badgeGold');
+        if (badgeBronzeEl) badgeBronzeEl.className = prof.solvedCount >= 1 ? '' : 'opacity-35 grayscale';
+        if (badgeSilverEl) badgeSilverEl.className = prof.solvedCount >= 3 ? '' : 'opacity-35 grayscale';
+        if (badgeGoldEl) badgeGoldEl.className = prof.inverseSolved ? '' : 'opacity-35 grayscale';
 
         const mc = { add: 'bg-traore-blue text-white border-traore-blue', sub: 'bg-traore-red text-white border-traore-red', mul: 'bg-traore-orange text-white border-traore-orange', div: 'bg-traore-green text-white border-traore-green' };
         [['add', 'masterAdd'], ['sub', 'masterSub'], ['mul', 'masterMul'], ['div', 'masterDiv']].forEach(([k, id]) => {
@@ -1500,23 +1698,28 @@
           add: `Le <strong>curseur en T de TRAORÉ</strong> relie <strong>${p.ad}</strong> et <strong>${p.bc}</strong> sur le dénominateur commun <strong>${p.bd}</strong>.`,
           sub: `Suis la <strong>flèche ① → ② du T</strong> : pars de <strong>${p.ad}</strong> puis soustrais <strong>${p.bc}</strong>, sur <strong>${p.bd}</strong>.`,
           mul: `Diagonale descendante orange : <strong>${p.ac}</strong> sur <strong>${p.bd}</strong>.`,
-          div: `Diagonale montante verte : <strong>N = ${p.ad}</strong> sur <strong>D = ${p.bc}</strong>.`,
-          inv: `<strong>T haut-gauche</strong> : somme des inverses (${state.b}/${state.a} + ${state.d}/${state.c}) = (${p.ad} + ${p.bc}) / ${p.ac}.`,
+          div: `Diagonale montante verte : <strong>${p.ad}</strong> sur <strong>${p.bc}</strong>.`,
+          inv: `Le <strong>curseur en T haut-gauche</strong> donne la somme des inverses : <strong>${p.ad} + ${p.bc}</strong> sur <strong>${p.ac}</strong>.`,
         };
-        document.getElementById('opExplanation').innerHTML = explains[state.op];
+        document.getElementById('opExplanation').innerHTML = explains[state.op] || explains.add;
 
-        // Formules littérales (Cycle 4 / Experts)
+        // Formules littérales (Cycle 4 / Experts) avec option lettres grecques
         const litToggle = document.getElementById('toggleLiteral');
         if (litToggle) litToggle.checked = state.showLiteral;
+        const greekToggle = document.getElementById('toggleGreekLetters');
+        if (greekToggle) greekToggle.checked = state.greekLetters;
         const litBox = document.getElementById('literalFormulaBox');
         if (litBox) {
           litBox.classList.toggle('hidden', !state.showLiteral);
+          const v = state.greekLetters
+            ? { a: 'α', b: 'β', c: 'γ', d: 'δ' }
+            : { a: 'a', b: 'b', c: 'c', d: 'd' };
           const litMap = {
-            add: `${fracHTML('a', 'b')} + ${fracHTML('c', 'd')} = ${fracHTML('ad + bc', 'bd')}`,
-            sub: `${fracHTML('a', 'b')} − ${fracHTML('c', 'd')} = ${fracHTML('ad − bc', 'bd')}`,
-            mul: `${fracHTML('a', 'b')} × ${fracHTML('c', 'd')} = ${fracHTML('ac', 'bd')}`,
-            div: `${fracHTML('a', 'b')} ÷ ${fracHTML('c', 'd')} = ${fracHTML('ad', 'bc')}`,
-            inv: `${fracHTML('b', 'a')} + ${fracHTML('d', 'c')} = ${fracHTML('ad + bc', 'ac')}`,
+            add: `${fracHTML(v.a, v.b)} + ${fracHTML(v.c, v.d)} = ${fracHTML(v.a + v.d + ' + ' + v.b + v.c, v.b + v.d)}`,
+            sub: `${fracHTML(v.a, v.b)} − ${fracHTML(v.c, v.d)} = ${fracHTML(v.a + v.d + ' − ' + v.b + v.c, v.b + v.d)}`,
+            mul: `${fracHTML(v.a, v.b)} × ${fracHTML(v.c, v.d)} = ${fracHTML(v.a + v.c, v.b + v.d)}`,
+            div: `${fracHTML(v.a, v.b)} ÷ ${fracHTML(v.c, v.d)} = ${fracHTML(v.a + v.d, v.b + v.c)}`,
+            inv: `${fracHTML(v.b, v.a)} + ${fracHTML(v.d, v.c)} = ${fracHTML(v.a + v.d + ' + ' + v.b + v.c, v.a + v.c)}`,
           };
           litBox.innerHTML = litMap[state.op] || litMap.add;
         }
@@ -1742,16 +1945,38 @@
         const prof = activeProfile();
         const statsDiv = document.getElementById('dashboardStats');
         const keys = ['add', 'sub', 'mul', 'div'];
+        let bestOp = null, worstOp = null, bestPct = -1, worstPct = 101;
         statsDiv.innerHTML = keys.map((k) => {
           const s = prof.stats[k] || { ok: 0, err: 0 };
           const tot = s.ok + s.err;
           const pct = tot > 0 ? Math.round((s.ok / tot) * 100) : 0;
+          if (tot > 0 && pct > bestPct) { bestPct = pct; bestOp = OPS[k].symbol; }
+          if (tot > 0 && pct < worstPct) { worstPct = pct; worstOp = OPS[k].symbol; }
           return `<div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 text-center">
             <div class="text-lg font-display font-bold" style="color:${OPS[k].color}">${OPS[k].symbol}</div>
             <div class="text-xl font-display font-bold text-traore-navy">${pct}%</div>
             <div class="text-[10px] text-slate-500">${s.ok}/${tot}</div>
           </div>`;
         }).join('');
+
+        // Feedback / Feedforward socio-émotionnel (Growth Mindset)
+        const gf = document.getElementById('growthFeedbackBox');
+        if (gf) {
+          const msgs = [];
+          if (prof.solvedCount === 0) {
+            msgs.push(`🌱 <strong>Growth Mindset :</strong> Lance-toi sur un premier calcul ! Chaque essai fait grandir tes connexions mathématiques.`);
+          } else if (prof.streak >= 3) {
+            msgs.push(`🔥 <strong>Persévérance :</strong> Belle série de ${prof.streak} réussites ! Essaie d’activer les <em>formules littérales</em> ou de <em>masquer le T</em> pour un défi.`);
+          } else {
+            msgs.push(`💪 <strong>Persévérance :</strong> Chercher, se tromper puis corriger, c’est exactement comme ça qu’on progresse en maths !`);
+          }
+          if (bestOp && bestPct >= 70) msgs.push(`⭐ <strong>Point fort :</strong> Tu maîtrises bien l’opération <strong>${bestOp}</strong> (${bestPct}%).`);
+          if (worstOp && worstPct < 60 && worstOp !== bestOp) msgs.push(`🎯 <strong>Prochain défi :</strong> Entraîne-toi encore un peu sur <strong>${worstOp}</strong> (${worstPct}%).`);
+          if (state.zeroTested) msgs.push(`🧠 <strong>Esprit critique & curiosité :</strong> Tu as testé le 0 au dénominateur ! On ne peut pas diviser par 0, mais se poser la question est un vrai réflexe de mathématicien.`);
+          if (state.showLiteral) msgs.push(`🚀 <strong>Curiosité :</strong> Bravo d’explorer les formules littérales !`);
+          gf.innerHTML = msgs.map((m) => `<div>${m}</div>`).join('');
+        }
+
         const hDiv = document.getElementById('dashboardHistory');
         hDiv.innerHTML = prof.history.length === 0
           ? `<p class="text-slate-400 italic">Aucun calcul réussi.</p>`
@@ -1780,11 +2005,17 @@
 
       // ---------- ÉCOUTEURS ----------
       document.getElementById('langSelect').addEventListener('change', (e) => { state.lang = e.target.value; updateUI(); });
-      document.getElementById('voiceSelect').addEventListener('change', (e) => { state.voiceMode = e.target.value; saveState(); if (state.voiceMode !== 'off') speakGuide(t('voiceOn')); });
+      const voiceSelectEl = document.getElementById('voiceSelect');
+      if (voiceSelectEl) {
+        voiceSelectEl.addEventListener('change', (e) => { state.voiceMode = e.target.value; saveState(); if (state.voiceMode !== 'off') speakGuide(t('voiceOn')); });
+      }
       document.getElementById('toggleLiteral').addEventListener('change', (e) => { state.showLiteral = e.target.checked; updateUI(); });
+      document.getElementById('toggleGreekLetters').addEventListener('change', (e) => { state.greekLetters = e.target.checked; updateUI(); });
+      document.getElementById('btnProfMode').addEventListener('click', () => { state.profMode = !state.profMode; updateUI(); });
+      document.getElementById('btnToggleT').addEventListener('click', () => { state.showCursorT = !state.showCursorT; updateUI(); });
       document.getElementById('btnDailyChallenge').addEventListener('click', () => {
-        const d = new Date();
-        const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+        const today = new Date();
+        const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
         state.a = (seed % 7) + 2;
         state.b = ((seed * 3) % 7) + 3;
         state.c = ((seed * 5) % 7) + 2;
@@ -1823,7 +2054,7 @@
       document.querySelectorAll('.step-btn').forEach((btn) => btn.addEventListener('click', () => {
         const key = btn.dataset.target;
         const next = state[key] + parseInt(btn.dataset.delta, 10);
-        if ((key === 'b' || key === 'd') && next === 0) { document.getElementById('zeroGuardMsg').classList.remove('hidden'); return; }
+        if ((key === 'b' || key === 'd') && next === 0) { state.zeroTested = true; document.getElementById('zeroGuardMsg').classList.remove('hidden'); return; }
         document.getElementById('zeroGuardMsg').classList.add('hidden');
         state[key] = clamp(next, 1, 12); resetChallenge(); updateUI();
       }));
@@ -1835,6 +2066,7 @@
         inp.addEventListener('input', () => {
           const val = parseInt(inp.value, 10);
           if ((key === 'b' || key === 'd') && val === 0) {
+            state.zeroTested = true;
             document.getElementById('zeroGuardMsg').classList.remove('hidden');
             return;
           }
@@ -1981,10 +2213,14 @@
         state.profiles.push(np);
         state.activeProfileId = np.id;
         document.getElementById('newProfileName').value = '';
-        renderProfileModal(); saveState(); updateUI();
+        document.getElementById('profileModal').classList.add('hidden');
+        resetChallenge();
+        updateUI();
       });
-
-      document.getElementById('btnOpenDashboard').addEventListener('click', () => { renderDashboardModal(); document.getElementById('dashboardModal').classList.remove('hidden'); });
+      const btnOpenDashboardEl = document.getElementById('btnOpenDashboard');
+      if (btnOpenDashboardEl) {
+        btnOpenDashboardEl.addEventListener('click', () => { renderDashboardModal(); document.getElementById('dashboardModal').classList.remove('hidden'); });
+      }
       document.getElementById('closeDashboardModal').addEventListener('click', () => document.getElementById('dashboardModal').classList.add('hidden'));
       document.getElementById('btnExportCSV').addEventListener('click', () => {
         const prof = activeProfile();
